@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FitTrack – Pannello Palestra</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>🏋️ FitTrack</h1>
+    <nav>
+      <button class="tab-btn" data-tab="auth">Sessione</button>
+      <button class="tab-btn" data-tab="users">Utenti</button>
+      <button class="tab-btn" data-tab="workouts">Allenamenti</button>
+      <button class="tab-btn" data-tab="performances">Performance</button>
+      <button class="tab-btn" data-tab="predict">Previsioni ML</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Auth Tab -->
+    <section id="tab-auth" class="tab active">
+      <h2>Accesso Staff</h2>
+      <div class="grid two">
+        <form id="login-form" class="card">
+          <h3>Login</h3>
+          <label>Email <input type="email" name="email" required></label>
+          <label>Password <input type="password" name="password" required></label>
+          <button type="submit">Entra</button>
+        </form>
+        <form id="register-form" class="card">
+          <h3>Registrazione</h3>
+          <label>Nome <input type="text" name="first_name"></label>
+          <label>Cognome <input type="text" name="last_name"></label>
+          <label>Email <input type="email" name="email" required></label>
+          <label>Password <input type="password" name="password" required></label>
+          <button type="submit">Crea account</button>
+        </form>
+      </div>
+      <div class="row">
+        <button id="logout-btn">Logout</button>
+        <span id="session-status">Stato sessione: sconosciuto</span>
+      </div>
+    </section>
+
+    <!-- Users Tab -->
+    <section id="tab-users" class="tab">
+      <h2>Utenti</h2>
+      <form id="user-create" class="card">
+        <h3>Nuovo utente (iscritto)</h3>
+        <label>Email <input name="email" required></label>
+        <label>Nome <input name="first_name"></label>
+        <label>Cognome <input name="last_name"></label>
+        <button type="submit">Aggiungi</button>
+      </form>
+      <table id="users-table">
+        <thead><tr><th>ID</th><th>Email</th><th>Nome</th><th>Cognome</th><th>Azioni</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Workouts Tab -->
+    <section id="tab-workouts" class="tab">
+      <h2>Allenamenti</h2>
+      <form id="workout-create" class="card">
+        <label>ID Utente <input type="number" name="user_id" required></label>
+        <label>Durata (min) <input type="number" name="duration_min" step="0.1" required></label>
+        <label>FC media <input type="number" name="avg_heart_rate" step="0.1"></label>
+        <label>Calorie <input type="number" name="calories_burned" step="0.1"></label>
+        <label>VO₂max stimato <input type="number" name="vo2max_estimate" step="0.1"></label>
+        <label>Note <input name="notes"></label>
+        <button type="submit">Aggiungi</button>
+      </form>
+      <table id="workouts-table">
+        <thead><tr><th>ID</th><th>ID Utente</th><th>Data</th><th>Durata</th><th>FC media</th><th>Calorie</th><th>VO₂max</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Performances Tab -->
+    <section id="tab-performances" class="tab">
+      <h2>Performance</h2>
+      <form id="performance-create" class="card">
+        <label>ID Allenamento <input type="number" name="workout_id" required></label>
+        <label>Metrica <input name="metric" placeholder="es. squat_1RM" required></label>
+        <label>Valore <input type="number" name="value" step="0.1" required></label>
+        <label>Unità <input name="unit" value="kg"></label>
+        <button type="submit">Aggiungi</button>
+      </form>
+      <table id="performances-table">
+        <thead><tr><th>ID</th><th>ID Allenamento</th><th>Metrica</th><th>Valore</th><th>Unità</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Predict Tab -->
+    <section id="tab-predict" class="tab">
+      <h2>Previsione livello fitness</h2>
+      <div class="grid two">
+        <form id="predict-form" class="card">
+          <label>Durata media (min) <input type="number" name="avg_duration" step="0.1" required></label>
+          <label>FC media <input type="number" name="avg_hr" step="0.1" required></label>
+          <label>Calorie medie <input type="number" name="avg_cals" step="0.1" required></label>
+          <label>VO₂max medio <input type="number" name="avg_vo2" step="0.1" required></label>
+          <button type="submit">Predici</button>
+        </form>
+        <div class="card">
+          <h3>Risultato</h3>
+          <pre id="predict-result">–</pre>
+          <button id="train-btn">Addestra modello (server)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>FitTrack • Demo didattica – SPA (HTML/CSS/JS) + Flask (web + API dati + API ML, MySQL)</small>
+  </footer>
+
+  <script>const CONFIG = { DATA_API: 'http://localhost:5001', ML_API: 'http://localhost:5002' };</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
